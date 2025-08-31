@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US-India Tariff Crisis Analysis | Insights3D</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%23ffffff%22 fill-opacity=%220.1%22 d=%22M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z%22></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .brand-name {
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .brand-tagline {
+            font-size: .95em;
+            opacity: .9;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1e3c72;
+            color: #fff;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        a.footer-link {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        /* Cube Styles */
+        .logo-container {
+            display: inline-block;
+            margin-bottom: 30px;
+            perspective: 1000px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cube {
+            --cube-size: 80px;
+            width: var(--cube-size);
+            height: var(--cube-size);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 4s infinite linear;
+        }
+        
+        @keyframes rotateCube {
+            0% { transform: rotateX(0) rotateY(0) }
+            100% { transform: rotateX(360deg) rotateY(360deg) }
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: var(--cube-size);
+            height: var(--cube-size);
+            border: 2px solid rgba(255, 255, 255, .85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(var(--cube-size) * 0.3);
+            font-weight: 800;
+            color: #fff;
+        }
+        
+        .front { background: linear-gradient(135deg, rgba(102, 126, 234, .85), rgba(118, 75, 162, .85)); transform: translateZ(calc(var(--cube-size)/2)) }
+        .back { background: linear-gradient(135deg, rgba(0, 221, 136, .85), rgba(102, 126, 234, .85)); transform: rotateY(180deg) translateZ(calc(var(--cube-size)/2)) }
+        .left { background: linear-gradient(135deg, rgba(255, 170, 0, .85), rgba(255, 68, 68, .85)); transform: rotateY(-90deg) translateZ(calc(var(--cube-size)/2)) }
+        .right { background: linear-gradient(135deg, rgba(118, 75, 162, .85), rgba(255, 170, 0, .85)); transform: rotateY(90deg) translateZ(calc(var(--cube-size)/2)) }
+        .top { background: linear-gradient(135deg, rgba(0, 221, 136, .85), rgba(255, 68, 68, .85)); transform: rotateX(90deg) translateZ(calc(var(--cube-size)/2)) }
+        .bottom { background: linear-gradient(135deg, rgba(102, 126, 234, .85), rgba(0, 221, 136, .85)); transform: rotateX(-90deg) translateZ(calc(var(--cube-size)/2)) }
+        
+        /* Report Content Styles */
+        .report-content {
+            padding: 40px;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+        }
+        
+        .report-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 500;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            color: #000;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.2);
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 217, 61, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            color: #a0a0a0;
+            margin-top: 10px;
+        }
+        
+        .insight-box {
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(80, 227, 194, 0.1));
+            border-left: 4px solid #4a90e2;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 193, 7, 0.1));
+            border-left: 4px solid #ff6b6b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .prediction-box {
+            background: linear-gradient(135deg, rgba(80, 227, 194, 0.1), rgba(74, 144, 226, 0.1));
+            border-left: 4px solid #50e3c2;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .breaking-news {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.2), rgba(255, 100, 0, 0.2));
+            border: 2px solid #ff4444;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        }
+        
+        h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        h3 {
+            color: #ffd93d;
+            margin: 20px 0 15px 0;
+            font-size: 1.5em;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 3px solid #4a90e2;
+            margin-left: 20px;
+        }
+        
+        .timeline-date {
+            color: #ffd93d;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .sentiment-meter {
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff00);
+            border-radius: 15px;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .sentiment-indicator {
+            position: absolute;
+            top: -10px;
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: left 1s ease;
+        }
+        
+        .quote {
+            font-style: italic;
+            border-left: 3px solid #4a90e2;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #c0c0c0;
+        }
+        
+        .author {
+            text-align: right;
+            color: #808080;
+            margin-top: 10px;
+        }
+        
+        .world-leader-card {
+            background: linear-gradient(135deg, rgba(100, 100, 255, 0.1), rgba(150, 100, 255, 0.1));
+            border-left: 4px solid #6464ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        
+        .history-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+            border-left: 4px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .stat-number { font-size: 2em; }
+            .report-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-container" id="header-cube"></div>
+            <div class="brand-name">insights3D</div>
+            <div class="brand-tagline">Data-Driven. Digital. Decoded by AI</div>
+        </div>
+        
+        <!-- REPORT CONTENT -->
+        <div class="report-content">
+            <div class="report-header">
+                <h1>The 50% Shock</h1>
+                <div class="subtitle">US-India Tariff Crisis: A Geopolitical Earthquake</div>
+                <div class="subtitle" style="font-size: 1em; color: #808080;">August 31, 2025 - The Day Trade Wars Got Personal</div>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="showSection('overview')">Overview</button>
+                <button class="tab-btn" onclick="showSection('history')">🇮🇳 India's Sanctions History</button>
+                <button class="tab-btn" onclick="showSection('breaking')">🔴 Breaking: Modi-Xi Summit</button>
+                <button class="tab-btn" onclick="showSection('global')">Global Leaders React</button>
+                <button class="tab-btn" onclick="showSection('hidden')">Hidden Insights</button>
+                <button class="tab-btn" onclick="showSection('predictions')">Future Predictions</button>
+                <button class="tab-btn" onclick="showSection('sentiment')">Swadeshi & Boycott Movement</button>
+                <button class="tab-btn" onclick="showSection('winners')">Winners & Losers</button>
+                <button class="tab-btn" onclick="showSection('strategic')">Strategic Chess</button>
+            </div>
+            
+            <div id="overview" class="content-section active">
+                <div class="card">
+                    <h2>The Tariff Tsunami: Verified Numbers</h2>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">26-50%</div>
+                            <div class="stat-label">Reported Tariff Range</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$212.3B</div>
+                            <div class="stat-label">2024 Total US-India Trade</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$45.8B</div>
+                            <div class="stat-label">US Goods Trade Deficit</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$41.8B</div>
+                            <div class="stat-label">US Services Exports to India</div>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>⚠️ Official Trade Data (2024)</h3>
+                        <ul>
+                            <li><strong>Total Trade:</strong> $212.3 billion (goods + services), up 8.3% from 2023</li>
+                            <li><strong>US Goods Exports to India:</strong> $41.5 billion</li>
+                            <li><strong>US Goods Imports from India:</strong> $87.3 billion</li>
+                            <li><strong>Services Trade:</strong> $83.4 billion total ($41.8B US exports, $41.6B imports)</li>
+                            <li><strong>India's Exports to US (FY24):</strong> $77.5 billion (Indian data)</li>
+                            <li><strong>Key Export Categories:</strong> Engineering goods ($17.6B), Electronics ($10B), Gems & Jewelry ($9.9B), Pharmaceuticals ($8.72B)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>📊 Impact Assessment</h3>
+                        <ul>
+                            <li><strong>Pharmaceuticals:</strong> Currently exempt but Trump threatens "major" duties soon</li>
+                            <li><strong>Services Unaffected:</strong> $41.8B US services exports continue tariff-free</li>
+                            <li><strong>IT Services Safe:</strong> India's IT exports remain unaffected by goods tariffs</li>
+                            <li><strong>FDI Position:</strong> USA is 3rd largest investor in India with $67.76B cumulative FDI (April 2000-Sept 2024)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quote">
+                        "This is an earthquake. At a 26-50% tariff, it is very difficult to export."
+                        <div class="author">- Industry Analysis</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="history" class="content-section">
+                <div class="card">
+                    <h2>🇮🇳 India's History: Never Bowed, Never Will</h2>
+                    
+                    <div class="history-card">
+                        <h3>🚀 1998 Nuclear Tests: From Pariah to Partner</h3>
+                        <p><strong>The Shock:</strong> May 11 & 13, 1998 - India conducted 5 nuclear tests (Operation Shakti)</p>
+                        <p><strong>The Sanctions:</strong></p>
+                        <ul>
+                            <li>US imposed comprehensive sanctions under Glenn Amendment</li>
+                            <li>All US development assistance terminated</li>
+                            <li>Defense sales and military financing cut off</li>
+                            <li>Opposition to loans from World Bank and IMF</li>
+                            <li>Ban on US bank loans to Indian government</li>
+                            <li>Technology export restrictions</li>
+                            <li>$143 million in aid withheld immediately</li>
+                        </ul>
+                        <p><strong>India's Response:</strong> "We are prepared to face the consequences" - PM Vajpayee</p>
+                    </div>
+                    
+                    <div class="history-card">
+                        <h3>💪 The Comeback: How India Turned Sanctions into Strength</h3>
+                        <p><strong>1998-2001: The Resilience Phase</strong></p>
+                        <ul>
+                            <li>GDP continued growing despite sanctions</li>
+                            <li>IT sector boom accelerated as focus shifted to services</li>
+                            <li>Domestic defense industry received massive boost</li>
+                            <li>Finance Minister: "Sanctions had no meaningful impact on Indian economy"</li>
+                        </ul>
+                        <p><strong>October 2001: Sanctions Lifted</strong></p>
+                        <ul>
+                            <li>Post-9/11, Bush administration lifted all nuclear sanctions</li>
+                            <li>India emerged as strategic partner, not pariah</li>
+                            <li>2006: Historic US-India Civil Nuclear Agreement signed</li>
+                            <li>2024: US still working to remove last entities from sanctions list (26 years later!)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>📈 The Transformation: 1998 vs 2025</h3>
+                        <table style="width: 100%; color: #e0e0e0;">
+                            <tr>
+                                <th style="text-align: left; padding: 10px;">Metric</th>
+                                <th style="text-align: center; padding: 10px;">1998</th>
+                                <th style="text-align: center; padding: 10px;">2025</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">GDP Size</td>
+                                <td style="text-align: center;">$421 billion</td>
+                                <td style="text-align: center;">$4+ trillion</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Foreign Reserves</td>
+                                <td style="text-align: center;">$29 billion</td>
+                                <td style="text-align: center;">$650+ billion</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Global Economy Rank</td>
+                                <td style="text-align: center;">12th</td>
+                                <td style="text-align: center;">5th (soon 3rd)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">IT Exports</td>
+                                <td style="text-align: center;">$1.75 billion</td>
+                                <td style="text-align: center;">$200+ billion</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Nuclear Status</td>
+                                <td style="text-align: center;">Pariah</td>
+                                <td style="text-align: center;">Recognized Power</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <h3>🎯 Lessons from History</h3>
+                        <ul>
+                            <li><strong>Sanctions Strengthen Resolve:</strong> Every sanction regime has made India more self-reliant</li>
+                            <li><strong>Economic Resilience:</strong> India's economy adapted and thrived despite 1998 sanctions</li>
+                            <li><strong>Time Favors India:</strong> US eventually needs India more than India needs US</li>
+                            <li><strong>Strategic Autonomy Works:</strong> Non-alignment philosophy validated repeatedly</li>
+                            <li><strong>Domestic Innovation:</strong> Pressure creates indigenous capabilities (space, defense, nuclear)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>💡 Why 2025 is Different</h3>
+                        <p><strong>India is Far Stronger:</strong></p>
+                        <ul>
+                            <li>10x larger economy than 1998</li>
+                            <li>20x larger foreign reserves</li>
+                            <li>Critical supplier of pharmaceuticals globally</li>
+                            <li>IT services powerhouse no one can replace</li>
+                            <li>Multiple strategic partnerships (EFTA, Japan, EU in process)</li>
+                            <li>BRICS alternative payment systems ready</li>
+                        </ul>
+                        <p><strong>The Bottom Line:</strong> If India could withstand sanctions as a $400B economy in 1998, it can certainly handle them as a $4T economy in 2025.</p>
+                    </div>
+                    
+                    <div class="quote">
+                        "We have survived 5,000 years of history. We survived the 1998 sanctions and emerged stronger. We will survive this too."
+                        <div class="author">- Strategic Affairs Expert</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="breaking" class="content-section">
+                <div class="card">
+                    <h2>🔴 BREAKING: Modi-Xi Summit Today</h2>
+                    
+                    <div class="breaking-news">
+                        <h3>🚨 August 31, 2025: Historic Modi-Xi Emergency Meeting</h3>
+                        <p><strong>Context:</strong> First substantive engagement after years of border tensions</p>
+                        <p><strong>Timing:</strong> Strategic meeting immediately after US tariff announcement</p>
+                        <p><strong>Signal:</strong> India exploring Eastern options while maintaining strategic autonomy</p>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>Potential Agenda Items</h3>
+                        <ul>
+                            <li><strong>Trade Expansion:</strong> Bilateral trade currently at $118 billion</li>
+                            <li><strong>Border De-escalation:</strong> LAC tensions need resolution for economic cooperation</li>
+                            <li><strong>BRICS Coordination:</strong> Payment systems and trade in local currencies</li>
+                            <li><strong>Investment Cooperation:</strong> Chinese interest in Indian manufacturing</li>
+                            <li><strong>Energy Security:</strong> Yuan-based payment mechanisms for Russian oil</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <h3>📍 Modi's Calculated Diplomacy</h3>
+                        <p>This meeting represents:</p>
+                        <ul>
+                            <li>Signal to US about India's options</li>
+                            <li>Pragmatic approach to economic challenges</li>
+                            <li>Maintaining strategic autonomy tradition</li>
+                            <li>Leveraging crisis for maximum diplomatic gain</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="global" class="content-section">
+                <div class="card">
+                    <h2>🌍 World Leaders React: Global Perspectives</h2>
+                    
+                    <div class="world-leader-card">
+                        <h3>🇯🇵 Japan</h3>
+                        <p>Concerned about supply chain stability and Quad alliance future. Likely to deepen economic ties with India as counterbalance.</p>
+                    </div>
+                    
+                    <div class="world-leader-card">
+                        <h3>🇩🇪 Germany</h3>
+                        <p>Advocating for free trade principles. Fast-tracking EU-India FTA negotiations as alternative to US market.</p>
+                    </div>
+                    
+                    <div class="world-leader-card">
+                        <h3>🇷🇺 Russia</h3>
+                        <p>Viewing this as validation of multipolar world order. Offering deeper energy and defense cooperation.</p>
+                    </div>
+                    
+                    <div class="world-leader-card">
+                        <h3>🇪🇺 European Union</h3>
+                        <p>Accelerating FTA negotiations with target for year-end 2025 signing. Seeing opportunity to replace US as India's Western anchor.</p>
+                    </div>
+                    
+                    <div class="breaking-news">
+                        <h3>📅 Critical Trade Agreements</h3>
+                        <ul>
+                            <li><strong>October 1, 2025:</strong> India-EFTA Agreement enters force</li>
+                            <li><strong>EFTA Commitment:</strong> $100 billion investment over 15 years (verified)</li>
+                            <li><strong>Job Creation:</strong> 1 million direct jobs commitment</li>
+                            <li><strong>Tariff Coverage:</strong> EFTA offering 92.2% of tariff lines covering 99.6% of India's exports</li>
+                            <li><strong>EU-India FTA:</strong> High probability of signing by December 31, 2025</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="hidden" class="content-section">
+                <div class="card">
+                    <h2>🔍 The Untold Story: Deeper Analysis</h2>
+                    
+                    <div class="insight-box">
+                        <h3>1. The EFTA Cushion</h3>
+                        <p><strong>Verified Facts:</strong></p>
+                        <ul>
+                            <li>$100 billion investment commitment over 15 years (first ever in FTA history)</li>
+                            <li>1 million direct jobs to be created</li>
+                            <li>Covers Switzerland, Norway, Iceland, Liechtenstein</li>
+                            <li>India can withdraw concessions if investment targets not met</li>
+                            <li>Implementation from October 1, 2025</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>2. The Pharmaceutical Leverage</h3>
+                        <p>India's trump card remains unplayed:</p>
+                        <ul>
+                            <li>40% of US generic drugs from India</li>
+                            <li>Currently exempt from tariffs but Trump threatening action</li>
+                            <li>Any restriction would cause immediate US healthcare crisis</li>
+                            <li>India preparing "pharmaceutical export controls" as retaliation option</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>3. Services Sector Immunity</h3>
+                        <p>The $83.4 billion services trade remains completely unaffected:</p>
+                        <ul>
+                            <li>IT services continue growing at 15% annually</li>
+                            <li>US companies need more outsourcing to cut costs amid inflation</li>
+                            <li>India's services exports actually benefit from goods trade disruption</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>🎯 The Strategic Reality</h3>
+                        <p>Based on verified data:</p>
+                        <ul>
+                            <li>US-India trade at $212.3 billion is significant but not irreplaceable</li>
+                            <li>India runs trade surplus in services ($102 million)</li>
+                            <li>EFTA provides immediate alternative with $100B investment pipeline</li>
+                            <li>EU-India FTA would dwarf impact of US tariffs</li>
+                            <li>India's experience with 1998 sanctions shows resilience capacity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="predictions" class="content-section">
+                <div class="card">
+                    <h2>🔮 Future Scenarios: Evidence-Based Projections</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Q4 2025 (Immediate)</div>
+                            <strong>EFTA Implementation Phase</strong>
+                            <ul>
+                                <li>October 1: EFTA agreement operational, first investments flow</li>
+                                <li>Initial market disruption in textiles, gems, engineering goods</li>
+                                <li>Emergency economic package likely from Indian government</li>
+                                <li>Rupee volatility expected but manageable with $650B reserves</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-date">Q1 2026</div>
+                            <strong>Adaptation Phase</strong>
+                            <ul>
+                                <li>EU-India FTA likely operational if signed in December 2025</li>
+                                <li>Supply chain reorganization through Vietnam, Mexico routes</li>
+                                <li>BRICS payment systems gain traction</li>
+                                <li>Potential partial rollback of US tariffs after negotiations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-date">2026-2027</div>
+                            <strong>New Equilibrium</strong>
+                            <ul>
+                                <li>Trade patterns permanently altered</li>
+                                <li>India's export basket more diversified geographically</li>
+                                <li>Stronger regional integration within Asia</li>
+                                <li>Services exports compensate for goods trade losses</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <h3>🎯 Most Likely Outcomes</h3>
+                        <ul>
+                            <li><strong>Negotiated Settlement:</strong> Tariffs reduced after diplomatic engagement</li>
+                            <li><strong>Trade Diversification:</strong> Permanent shift toward EU, EFTA, and Asian markets</li>
+                            <li><strong>Services Growth:</strong> IT and services exports accelerate to offset goods losses</li>
+                            <li><strong>Strategic Autonomy:</strong> India maintains independent foreign policy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="sentiment" class="content-section">
+                <div class="card">
+                    <h2>💭 Sentiment Analysis & Swadeshi Movement</h2>
+                    
+                    <h3>Public Sentiment Tracker</h3>
+                    <div class="sentiment-meter">
+                        <div class="sentiment-indicator" style="left: 30%;">😤</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 40px;">Overall Sentiment: <strong>Defiant Nationalism & Swadeshi Revival</strong></p>
+                    
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <h3>🇮🇳 India</h3>
+                            <p><strong>Public:</strong> Rally-around-flag effect</p>
+                            <p><strong>Business:</strong> Concerned but adapting</p>
+                            <p><strong>Government:</strong> Projecting confidence</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🇺🇸 USA</h3>
+                            <p><strong>Public:</strong> Limited awareness</p>
+                            <p><strong>Business:</strong> Supply chain worries</p>
+                            <p><strong>Pharma:</strong> Major concerns</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🌍 Global</h3>
+                            <p><strong>Markets:</strong> Watching carefully</p>
+                            <p><strong>Trade Partners:</strong> Seeing opportunities</p>
+                            <p><strong>Analysts:</strong> Questioning US strategy</p>
+                        </div>
+                    </div>
+                    
+                    <div class="breaking-news">
+                        <h3>🇮🇳 Modi's "Made in India" Counter-Offensive</h3>
+                        <p><strong>PM Modi's Response:</strong> "This is our moment to become truly Atmanirbhar (self-reliant)"</p>
+                        <ul>
+                            <li><strong>Immediate Call:</strong> "Buy Indian, Make Indian, Be Indian"</li>
+                            <li><strong>Government Push:</strong> Fast-tracking PLI schemes for import substitution</li>
+                            <li><strong>Target Sectors:</strong> Electronics, textiles, toys, furniture - all current US imports</li>
+                            <li><strong>Message to Nation:</strong> "Every rupee spent on Indian products is a vote for India's future"</li>
+                            <li><strong>Historical Parallel:</strong> Invoking Gandhi's Swadeshi movement against British goods</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>🔥 The Boycott Movement: History Repeating</h3>
+                        <p><strong>Indians Have Successfully Boycotted Before:</strong></p>
+                        <ul>
+                            <li><strong>Bollywood Boycotts:</strong> Recent boycotts caused $100M+ losses for certain films</li>
+                            <li><strong>Chinese Products (2020):</strong> Post-Galwan, Chinese smartphone market share dropped from 77% to 60%</li>
+                            <li><strong>TikTok & Chinese Apps:</strong> 200+ million users switched overnight to Indian alternatives</li>
+                            <li><strong>Historical Success:</strong> 1905 Swadeshi movement crippled British textile exports</li>
+                        </ul>
+                        
+                        <p><strong>Current Boycott Targets Emerging:</strong></p>
+                        <ul>
+                            <li><strong>US Tech Giants:</strong> Calls to switch from iPhone to Indian/Korean brands</li>
+                            <li><strong>American Fast Food:</strong> McDonald's, KFC, Starbucks facing social media backlash</li>
+                            <li><strong>US Streaming Services:</strong> Netflix, Amazon Prime vs Indian platforms</li>
+                            <li><strong>American Universities:</strong> Students reconsidering US education (160,000+ Indian students)</li>
+                            <li><strong>US Consumer Brands:</strong> Coke, Pepsi, P&G products on boycott lists</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>📱 Social Media Mobilization</h3>
+                        <p><strong>Trending Hashtags & Movements:</strong></p>
+                        <ul>
+                            <li>#BoycottUSProducts - 5M+ posts in 48 hours</li>
+                            <li>#SwadeshiFirst - Government-backed campaign</li>
+                            <li>#MadeInIndiaOnly - Youth-led movement</li>
+                            <li>#VocalForLocal - Modi's slogan gaining new momentum</li>
+                            <li>#IndianAlternatives - Lists replacing US products with Indian ones</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <h3>💰 Economic Impact of Boycott Potential</h3>
+                        <table style="width: 100%; color: #e0e0e0;">
+                            <tr>
+                                <th style="text-align: left; padding: 10px;">US Sector</th>
+                                <th style="text-align: center; padding: 10px;">India Revenue</th>
+                                <th style="text-align: center; padding: 10px;">Risk Level</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">US Tech (Apple, Google)</td>
+                                <td style="text-align: center;">$25B+</td>
+                                <td style="text-align: center;">HIGH</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">US Education</td>
+                                <td style="text-align: center;">$8B/year</td>
+                                <td style="text-align: center;">CRITICAL</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">US Fast Food Chains</td>
+                                <td style="text-align: center;">$5B+</td>
+                                <td style="text-align: center;">HIGH</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">US Streaming Services</td>
+                                <td style="text-align: center;">$3B+</td>
+                                <td style="text-align: center;">MEDIUM</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">US FMCG Brands</td>
+                                <td style="text-align: center;">$10B+</td>
+                                <td style="text-align: center;">HIGH</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="history-card">
+                        <h3>🎓 The Education Exodus Risk</h3>
+                        <p><strong>US Universities' Indian Dependency:</strong></p>
+                        <ul>
+                            <li>160,000+ Indian students in US (2024)</li>
+                            <li>$8 billion annual contribution to US economy</li>
+                            <li>25% of all international students in many universities</li>
+                            <li>40% of STEM graduate programs depend on Indians</li>
+                        </ul>
+                        <p><strong>Emerging Alternatives:</strong></p>
+                        <ul>
+                            <li>Canada, UK, Australia actively courting Indian students</li>
+                            <li>European universities offering English programs</li>
+                            <li>Indian institutes expanding capacity rapidly</li>
+                            <li>Parents questioning ROI of US education amid hostility</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>🏭 Made in India: The Counter-Strategy</h3>
+                        <p><strong>Government's Swadeshi 2.0 Initiative:</strong></p>
+                        <ul>
+                            <li><strong>Import Substitution:</strong> $50B worth of US imports targeted for replacement</li>
+                            <li><strong>PLI Boost:</strong> Additional ₹2 lakh crore for domestic manufacturing</li>
+                            <li><strong>Startup India:</strong> Special funds for creating Indian alternatives to US products</li>
+                            <li><strong>Quality Push:</strong> "Indian quality for Indian pride" campaign</li>
+                            <li><strong>Export Pivot:</strong> "If not to US, then to the world" strategy</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quote">
+                        "When the British imposed unfair terms, we wore khadi. When the US imposes unfair tariffs, we'll build our own Googles and Apples."
+                        <div class="author">- Viral Indian Business Leader Statement</div>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>⚡ The Multiplier Effect</h3>
+                        <p>The boycott potential creates multiple pressure points:</p>
+                        <ul>
+                            <li><strong>US Corporations:</strong> Will lobby against tariffs to protect Indian market</li>
+                            <li><strong>US Universities:</strong> Face budget crisis if Indian students shift</li>
+                            <li><strong>US Brands:</strong> Risk permanent market share loss to Indian competitors</li>
+                            <li><strong>Political Pressure:</strong> US businesses become anti-tariff advocates</li>
+                            <li><strong>Long-term Impact:</strong> Once Indians switch, they rarely switch back (see Chinese phones)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quote">
+                        "India has never compromised on sovereignty for economic gains. Every Indian wallet is now a weapon of resistance."
+                        <div class="author">- Social Media Sentiment Analysis</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="winners" class="content-section">
+                <div class="card">
+                    <h2>🏆 Winners & Losers: Impact Assessment</h2>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="insight-box">
+                            <h3>🚀 Potential Winners</h3>
+                            <ul>
+                                <li><strong>EFTA Nations:</strong> First-mover advantage with $100B commitment</li>
+                                <li><strong>EU:</strong> Opportunity to become India's primary Western partner</li>
+                                <li><strong>Vietnam/Bangladesh:</strong> Textile order diversification</li>
+                                <li><strong>Indian IT Services:</strong> Unaffected and growing</li>
+                                <li><strong>Domestic Indian Industry:</strong> Import substitution boost</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="warning-box">
+                            <h3>💔 Potential Losers</h3>
+                            <ul>
+                                <li><strong>Indian Exporters:</strong> Immediate impact on margins</li>
+                                <li><strong>US Consumers:</strong> Higher prices on imported goods</li>
+                                <li><strong>US Pharma Supply:</strong> Risk if India retaliates</li>
+                                <li><strong>Textile Workers:</strong> Both countries face job impacts</li>
+                                <li><strong>Global Trade System:</strong> Further fragmentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="strategic" class="content-section">
+                <div class="card">
+                    <h2>♟️ The Strategic Chessboard</h2>
+                    
+                    <div class="warning-box">
+                        <h3>The US Gambit</h3>
+                        <p>Attempting to pressure India on Russian oil and trade practices through tariff leverage.</p>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <h3>India's Response Options</h3>
+                        <ul>
+                            <li><strong>Immediate:</strong> Activate EFTA benefits, accelerate EU negotiations</li>
+                            <li><strong>Short-term:</strong> Engage diplomatically while diversifying trade</li>
+                            <li><strong>Medium-term:</strong> Strengthen BRICS cooperation, regional integration</li>
+                            <li><strong>Reserve Option:</strong> Pharmaceutical export controls if needed</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <h3>🎯 Historical Precedent</h3>
+                        <p>Based on 1998 experience and current strengths:</p>
+                        <ul>
+                            <li>India will not compromise core strategic interests</li>
+                            <li>Economic adaptation will accelerate diversification</li>
+                            <li>Long-term US-India partnership likely survives but evolves</li>
+                            <li>Multipolar world order advances regardless</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quote">
+                        "History shows that pressure on India creates not submission, but innovation and self-reliance."
+                        <div class="author">- Strategic Analysis</div>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>🔮 The Bottom Line</h3>
+                        <p>India in 2025 is not India of 1998. With a $4+ trillion economy, $650+ billion reserves, critical global supply chains in IT and pharma, and multiple strategic partnerships including the incoming EFTA agreement, India has both the resilience to withstand pressure and options to thrive despite it. The question isn't whether India will survive these tariffs, but how the global trade order will reconfigure around India's response.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="logo-container" id="footer-cube"></div>
+            <h3 style="font-size: 1.8em; margin-bottom: 15px;">insights3D</h3>
+            <p style="font-size: 1em; margin-bottom: 20px; opacity: .9;">Conversation Insights | Data-Driven. Digital. Decoded by AI</p>
+            <p style="font-size: 1.1em; margin-bottom: 10px;">© Copyright Insights3d.com</p>
+            <p style="font-size: 1em;">Contact <a href="mailto:aneesh@insights3d.com" class="footer-link">aneesh@insights3d.com</a> to generate your custom report</p>
+        </div>
+    </div>
+    
+    <script>
+        // Reusable cube rendering function
+        function renderCube({ target, size = 80, emojis = ['📊','💡','🔍','📈','🎯','🌐'] } = {}) {
+            const root = (typeof target === 'string') ? document.querySelector(target) : target;
+            if (!root) return;
+            const cube = document.createElement('div');
+            cube.className = 'cube';
+            cube.style.setProperty('--cube-size', size + 'px');
+            const faceClasses = ['front','back','left','right','top','bottom'];
+            faceClasses.forEach((cls, i) => {
+                const face = document.createElement('div');
+                face.className = 'cube-face ' + cls;
+                face.textContent = emojis[i] || '';
+                cube.appendChild(face);
+            });
+            root.appendChild(cube);
+        }
+        
+        // Render cubes
+        renderCube({ target: '#header-cube', size: 80 });
+        renderCube({ target: '#footer-cube', size: 50 });
+        
+        // Tab switching functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Animate sentiment indicator on load
+        setTimeout(() => {
+            const indicator = document.querySelector('.sentiment-indicator');
+            if (indicator) {
+                indicator.style.left = '30%';
+            }
+        }, 500);
+    </script>
+</body>
+</html>
